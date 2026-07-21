@@ -1,0 +1,20 @@
+# Byte / OS generated
+node_modules/
+__pycache__/
+.env
+.env.*
+.DS_Store
+.vscode/
+frontend/.next/
+frontend/node_modules/
+
+# Docker
+db_data/
+
+# Python
+*.pyc
+*.pyo
+
+# Logs
+logs/
+*.log
