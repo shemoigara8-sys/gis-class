@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgis/postgis:13-3.3
+    environment:
+      POSTGRES_USER: gisuser
+      POSTGRES_PASSWORD: gispass
+      POSTGRES_DB: gisdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/app
+      - ./content:/app/content
+    environment:
+      - DATABASE_URL=postgresql://gisuser:gispass@db:5432/gisdb
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+    volumes:
+      - ./frontend:/app-frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
